@@ -1,0 +1,58 @@
+body {
+    margin: 0;
+    padding: -20px 0 100px 0;
+    background-color: #fff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.branding { font-size: 0px; font-weight: 800; margin-bottom: 40px; }
+
+.catalog-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+.carousel-row {
+    min-height: 300px; /* Critical: Maintains scroll position when empty */
+    transition: opacity 0.3s ease;
+}
+
+.row-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-bottom: 12px;
+}
+
+.row-title { font-size: 18px; font-weight: 700; }
+.swipe-hint { font-size: 11px; color: #bbb; text-transform: uppercase; }
+
+.carousel-viewport {
+    display: flex;
+    gap: 15px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.carousel-viewport::-webkit-scrollbar { display: none; }
+
+.product-card {
+    flex: 0 0 calc(50% - 7.5px);
+    height: 240px;
+    border-radius: 30px;
+    background-size: cover;
+    background-position: center;
+    background-color: #f0f0f0;
+    scroll-snap-align: start;
+    border: 1px solid #eee;
+}
+
+
