@@ -461,9 +461,9 @@ async function loadVideoForExport(clip){
 }
 async function waitImageClip(clip,startTime,duration,total){
  const img=clip.asset.image;if(img&&img.complete)drawComposition(img,"image");else drawComposition(null,"image");
- const end=startTime+duration;
+ const end=startTime+duration*1000;
  await new Promise(function(resolve){
-  function frame(){const elapsed=(performance.now()-startTime)/1000;state.playhead=clip.timelineStart+Math.min(duration,elapsed);if(img&&img.complete)drawComposition(img,"image");else drawComposition(null,"image");$("progressBar").style.width=Math.min(100,(state.playhead/total)*100)+"%";$("exportStatus").textContent=Math.round((state.playhead/total)*100)+"%";if(performance.now()/1000>=end)resolve();else requestAnimationFrame(frame);}
+  function frame(){const elapsed=(performance.now()-startTime)/1000;state.playhead=clip.timelineStart+Math.min(duration,elapsed);if(img&&img.complete)drawComposition(img,"image");else drawComposition(null,"image");$("progressBar").style.width=Math.min(100,(state.playhead/total)*100)+"%";$("exportStatus").textContent=Math.round((state.playhead/total)*100)+"%";if(performance.now()>=end)resolve();else requestAnimationFrame(frame);}
   requestAnimationFrame(frame);
  });
 }
