@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101812">
+<title>Pokémon: Wildbound</title>
+<style>
+:root{color-scheme:dark;--bg:#101812;--panel:#18251d;--line:#304637;--mint:#b8f28b;--muted:#a8b9aa;--gold:#ffd66b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#f5f7f1;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}body{padding:14px}.app{max-width:1100px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}.brand{display:flex;align-items:center;gap:10px}.ball{width:38px;height:38px;border:3px solid #f6f7ef;border-radius:50%;background:linear-gradient(#ed5c51 0 46%,#f5f5ed 47% 100%);position:relative;box-shadow:0 0 22px #ff645333}.ball:after{content:"";position:absolute;left:-3px;right:-3px;top:45%;height:4px;background:#182018}.ball:before{content:"";position:absolute;width:10px;height:10px;border:3px solid #182018;background:#f5f5ed;border-radius:50%;left:10px;top:10px;z-index:1}.brand h1{font-size:18px;letter-spacing:.08em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;margin-top:2px}.top-actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:#202f25;color:#f5f7f1;padding:10px 13px;border-radius:12px;font-weight:700;font-size:12px;cursor:pointer}.btn.primary{background:var(--mint);color:#132014;border-color:var(--mint)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;overflow:hidden}.world-head{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.world-head strong{font-size:13px}.world-head span{font-size:11px;color:var(--muted)}.stage{position:relative;background:#263e2c;padding:8px}.game{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:pixelated;border-radius:11px;background:#8dc67a;touch-action:none}.hint{padding:10px 13px;color:var(--muted);font-size:11px;line-height:1.5}.side{padding:15px}.side h2{font-size:12px;letter-spacing:.14em;color:var(--mint);margin:0 0 12px}.trainer{display:flex;justify-content:space-between;align-items:center;padding:11px;background:#213128;border-radius:13px;margin-bottom:15px}.trainer b{font-size:13px}.trainer span{color:var(--muted);font-size:11px}.team{display:grid;gap:8px}.mon{display:flex;align-items:center;gap:9px;padding:8px;background:#202e25;border:1px solid #304638;border-radius:12px;min-width:0}.mon img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}.mon-info{flex:1;min-width:0}.mon-info b{font-size:12px;text-transform:capitalize}.mon-info small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.hp{height:5px;border-radius:8px;background:#46534a;margin-top:6px;overflow:hidden}.hp i{display:block;height:100%;background:#8de18b}.empty{font-size:12px;color:var(--muted);line-height:1.5;padding:12px;background:#202e25;border-radius:12px}.dex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dex span{font-size:10px;color:#dce9db;background:#26392c;border:1px solid #3b5742;padding:5px 7px;border-radius:8px;text-transform:capitalize}.controls{display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center;padding:10px}.controls button{border:1px solid #46614b;border-radius:12px;background:#263c2c;color:white;font-size:18px;touch-action:none}.controls .up{grid-column:2}.controls .left{grid-column:1;grid-row:2}.controls .down{grid-column:2;grid-row:2}.controls .right{grid-column:3;grid-row:2}.overlay{position:fixed;inset:0;background:#050b08d9;display:none;align-items:center;justify-content:center;padding:14px;z-index:5}.overlay.show{display:flex}.dialog{width:min(540px,100%);background:#18251d;border:1px solid #49644d;border-radius:22px;padding:18px;box-shadow:0 20px 90px #0009}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.dialog h2{font-size:17px;margin:0}.battlefield{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:14px 0}.fighter{min-height:145px;background:#213128;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;position:relative}.fighter img{width:112px;height:112px;object-fit:contain;image-rendering:pixelated}.fighter.enemy img{filter:drop-shadow(0 8px 8px #0005)}.fighter b{text-transform:capitalize;font-size:12px}.stats{width:100%;font-size:10px;color:var(--muted);margin-top:5px}.battlelog{background:#101a13;border:1px solid #2b4231;border-radius:12px;padding:11px;font-size:12px;min-height:48px;line-height:1.4}.battle-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.battle-actions .btn{padding:12px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#e8f6df;color:#142116;padding:10px 15px;border-radius:99px;font-size:12px;font-weight:800;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.footer{text-align:center;color:#728778;font-size:10px;margin:14px 0 4px}@media(max-width:760px){body{padding:10px}.layout{grid-template-columns:1fr}.side{padding:13px}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.mon img{width:40px;height:40px}.controls{display:grid}.top{align-items:flex-start}.top-actions .btn{padding:9px}.battlefield{gap:7px}.fighter{min-height:125px}.fighter img{width:92px;height:92px}}@media(min-width:761px){.controls{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="ball"></div><div><h1>WILDBOUND</h1><small>A LITTLE MONSTER ADVENTURE</small></div></div><div class="top-actions"><button class="btn" id="saveBtn">SAVE</button><button class="btn primary" id="newBtn">NEW GAME</button></div></header>
+<main class="layout">
+<section class="panel">
+<div class="world-head"><strong id="location">GREENFIELD ROUTE</strong><span>WASD / ARROWS TO MOVE</span></div>
+<div class="stage"><canvas id="world" class="game" width="640" height="480" aria-label="Top-down Pokémon adventure game"></canvas></div>
+<div class="controls" aria-label="Touch movement"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div>
+<div class="hint">Explore the grass to encounter wild Pokémon. Walk up to a Pokémon centre (red-roof building) to restore your team. Find the lake, forest and tall grass. Your progress saves in this browser.</div>
+</section>
+<aside class="panel side">
+<h2>TRAINER PROFILE</h2>
+<div class="trainer"><div><b id="trainerName">Rookie Trainer</b><br><span id="trainerLevel">Adventure Lv. 1</span></div><span id="badgeCount">0 caught</span></div>
+<h2>YOUR TEAM <span id="teamCount" style="color:#a8b9aa">0/6</span></h2>
+<div class="team" id="team"><div class="empty">No Pokémon yet. Explore the tall grass to meet your first partner.</div></div>
+<h2 style="margin-top:17px">POKÉDEX</h2><div class="dex" id="dex"><span>Not discovered yet</span></div>
+</aside>
+</main>
+<div class="footer">WILDBOUND · FAN-MADE BROWSER ADVENTURE · PROGRESS STORED LOCALLY</div>
+</div>
+<div class="overlay" id="battle">
+<div class="dialog">
+<div class="dialog-head"><h2 id="battleTitle">A wild Pokémon appeared!</h2><button class="btn" id="closeBattle" style="display:none">×</button></div>
+<div class="battlefield">
+<div class="fighter"><img id="playerSprite" alt=""><b id="playerName">Your Pokémon</b><div class="stats" id="playerStats"></div><div class="hp"><i id="playerHp"></i></div></div>
+<div class="fighter enemy"><img id="enemySprite" alt=""><b id="enemyName">Wild Pokémon</b><div class="stats" id="enemyStats"></div><div class="hp"><i id="enemyHp"></i></div></div>
+</div>
+<div class="battlelog" id="battleLog">Choose your move.</div>
+<div class="battle-actions" id="battleActions"><button class="btn primary" id="attackBtn">QUICK ATTACK</button><button class="btn" id="ballBtn">THROW POKÉ BALL</button><button class="btn" id="runBtn">RUN AWAY</button><button class="btn" id="switchBtn">NEXT TEAMMATE</button></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var canvas=document.getElementById("world"),ctx=canvas.getContext("2d"),T=32,COLS=20,ROWS=15;
+var mons=[
+{id:25,name:"Pikachu",type:"Electric",hp:35,atk:12,def:7,spd:14,rate:1,colour:"#f5d64f"},
+{id:133,name:"Eevee",type:"Normal",hp:42,atk:10,def:9,spd:11,rate:1,colour:"#b9814d"},
+{id:1,name:"Bulbasaur",type:"Grass",hp:45,atk:10,def:10,spd:8,rate:1,colour:"#65aa75"},
+{id:4,name:"Charmander",type:"Fire",hp:39,atk:12,def:8,spd:11,rate:1,colour:"#e58a4d"},
+{id:7,name:"Squirtle",type:"Water",hp:44,atk:9,def:12,spd:8,rate:1,colour:"#72a9d8"},
+{id:37,name:"Vulpix",type:"Fire",hp:38,atk:11,def:8,spd:12,rate:1,colour:"#d98a55"},
+{id:39,name:"Jigglypuff",type:"Fairy",hp:55,atk:8,def:7,spd:7,rate:1,colour:"#e9a3c5"},
+{id:147,name:"Dratini",type:"Dragon",hp:41,atk:12,def:8,spd:10,rate:2,colour:"#8a9de1"},
+{id:133,name:"Eevee",type:"Normal",hp:42,atk:10,def:9,spd:11,rate:1,colour:"#b9814d"},
+{id:92,name:"Gastly",type:"Ghost",hp:30,atk:13,def:6,spd:13,rate:2,colour:"#9774bb"},
+{id:66,name:"Machop",type:"Fighting",hp:48,atk:13,def:9,spd:7,rate:2,colour:"#8c9cbd"},
+{id:52,name:"Meowth",type:"Normal",hp:38,atk:10,def:7,spd:13,rate:1,colour:"#d8c18b"}
+];
+var state={x:9,y:8,dir:"down",steps:0,team:[],dex:[],wins:0,balls:8,trainerLevel:1};
+var wild=null,active=0,busy=false,encounterLock=0;
+var tiles=[],seed=17;
+function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+function sprite(id){return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/"+id+".png"}
+function makeMap(){
+ for(var y=0;y<ROWS;y++){tiles[y]=[];for(var x=0;x<COLS;x++){
+  var v="grass";
+  if(x===0||y===0||x===COLS-1||y===ROWS-1)v="tree";
+  else if((x<4&&y<5)||(x>15&&y<4))v="forest";
+  else if(y===7&&x>2&&x<17)v="path";
+  else if((x>5&&x<10&&y>9&&y<14)||(x>12&&x<18&&y>9&&y<13))v="water";
+  else if((x>2&&x<7&&y>2&&y<6)||(x>12&&x<17&&y>3&&y<7))v="tall";
+  else if((x===10&&y===3)||(x===11&&y===3)||(x===10&&y===4)||(x===11&&y===4))v="town";
+  tiles[y][x]=v;
+ }}
+ tiles[8][9]="path";tiles[9][9]="path";tiles[8][10]="path";
+}
+function drawTile(x,y,v){
+ var px=x*T,py=y*T;
+ var colours={grass:"#79b66c",tree:"#315b3c",forest:"#477b4a",path:"#c7ae78",water:"#5c9ec0",tall:"#5b9b53",town:"#d8c79b"};
+ ctx.fillStyle=colours[v]||"#79b66c";ctx.fillRect(px,py,T,T);
+ if(v==="grass"){ctx.fillStyle="#8ac77a";ctx.fillRect(px+5,py+7,3,2);ctx.fillRect(px+22,py+23,2,3)}
+ if(v==="tall"){ctx.fillStyle="#3f8248";for(var i=0;i<5;i++){ctx.beginPath();ctx.moveTo(px+i*7,py+29);ctx.lineTo(px+i*7+3,py+12+(i%2)*5);ctx.lineTo(px+i*7+6,py+29);ctx.fill()}}
+ if(v==="tree"||v==="forest"){ctx.fillStyle=v==="tree"?"#21442e":"#32683d";ctx.beginPath();ctx.arc(px+16,py+15,13,0,Math.PI*2);ctx.fill();ctx.fillStyle="#568b4c";ctx.beginPath();ctx.arc(px+12,py+10,7,0,Math.PI*2);ctx.fill()}
+ if(v==="water"){ctx.strokeStyle="#91c8d8";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px+4,py+12);ctx.quadraticCurveTo(px+12,py+8,px+20,py+12);ctx.stroke()}
+ if(v==="town"){ctx.fillStyle="#f0dfb6";ctx.fillRect(px+2,py+8,28,22);ctx.fillStyle="#c9574d";ctx.beginPath();ctx.moveTo(px,py+10);ctx.lineTo(px+16,py);ctx.lineTo(px+32,py+10);ctx.fill();ctx.fillStyle="#7a533c";ctx.fillRect(px+13,py+18,7,12)}
+}
+function drawPlayer(){
+ var x=state.x*T,y=state.y*T;
+ ctx.fillStyle="#243a2b";ctx.beginPath();ctx.ellipse(x+16,y+27,10,4,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#f1c49a";ctx.beginPath();ctx.arc(x+16,y+10,7,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#263b66";ctx.fillRect(x+9,y+17,14,10);
+ ctx.fillStyle="#d94e43";ctx.fillRect(x+8,y+3,16,5);ctx.fillRect(x+12,y,8,4);
+ ctx.fillStyle="#e8e9e1";ctx.fillRect(x+11,y+27,4,4);ctx.fillRect(x+18,y+27,4,4);
+}
+function drawWorld(){
+ ctx.clearRect(0,0,640,480);
+ for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++)drawTile(x,y,tiles[y][x]);
+ // signposts and centre
+ ctx.fillStyle="#775536";ctx.fillRect(11*T+13,5*T+5,6,18);ctx.fillStyle="#f4e7c7";ctx.fillRect(11*T+3,5*T,25,12);
+ ctx.fillStyle="#fff";ctx.font="7px sans-serif";ctx.fillText("ROUTE",11*T+5,5*T+8);
+ drawPlayer();
+}
+function blocked(x,y){if(x<1||y<1||x>=COLS-1||y>=ROWS-1)return true;return tiles[y][x]==="water"||tiles[y][x]==="tree"||tiles[y][x]==="forest"||tiles[y][x]==="town"}
+function move(dir){
+ if(busy||document.getElementById("battle").classList.contains("show"))return;
+ var dx=0,dy=0;if(dir==="up")dy=-1;if(dir==="down")dy=1;if(dir==="left")dx=-1;if(dir==="right")dx=1;
+ state.dir=dir;var nx=state.x+dx,ny=state.y+dy;
+ if(!blocked(nx,ny)){state.x=nx;state.y=ny;state.steps++;drawWorld();if(state.steps%2===0&&tiles[ny][nx]==="tall"&&Math.random()<.23&&encounterLock===0)startEncounter();if(encounterLock>0)encounterLock--}
+}
+function randomMon(){var m=mons[Math.floor(Math.random()*mons.length)];var lv=1+Math.floor(Math.random()*4)+Math.floor(state.wins/4);return {id:m.id,name:m.name,type:m.type,level:Math.min(20,lv),maxHp:m.hp+lv*3,hp:m.hp+lv*3,atk:m.atk+lv,def:m.def+Math.floor(lv/2),xp:0,colour:m.colour}}
+function startEncounter(){wild=randomMon();busy=true;active=0;document.getElementById("battle").classList.add("show");document.getElementById("battleTitle").textContent="A wild "+wild.name+" appeared!";if(!state.team.length){state.team.push({id:25,name:"Pikachu",type:"Electric",level:5,maxHp:50,hp:50,atk:15,def:9,xp:0});state.dex.push("Pikachu");notify("Pikachu joined your team!");renderTeam()}active=0;renderBattle();log("A wild "+wild.name+" appeared in the grass!");}
+function current(){return state.team[active]}
+function renderBattle(){
+ var p=current();document.getElementById("playerSprite").src=sprite(p.id);document.getElementById("enemySprite").src=sprite(wild.id);
+ document.getElementById("playerName").textContent=p.name+" Lv."+p.level;document.getElementById("enemyName").textContent=wild.name+" Lv."+wild.level;
+ document.getElementById("playerStats").textContent=p.hp+"/"+p.maxHp+" HP · "+p.type;document.getElementById("enemyStats").textContent=wild.hp+"/"+wild.maxHp+" HP · "+wild.type;
+ document.getElementById("playerHp").style.width=Math.max(0,p.hp/p.maxHp*100)+"%";document.getElementById("enemyHp").style.width=Math.max(0,wild.hp/wild.maxHp*100)+"%";
+ document.getElementById("ballBtn").textContent="POKÉ BALL ×"+state.balls;
+}
+function log(s){document.getElementById("battleLog").textContent=s}
+function finishBattle(){document.getElementById("battle").classList.remove("show");busy=false;encounterLock=5;drawWorld();renderTeam()}
+function enemyTurn(){
+ var p=current();if(wild.hp<=0)return;
+ var damage=Math.max(2,wild.atk-Math.floor(p.def*.45)+Math.floor(Math.random()*4));p.hp=Math.max(0,p.hp-damage);
+ if(p.hp<=0){var next=state.team.findIndex(function(m){return m.hp>0});if(next>=0){active=next;log(p.name+" fainted! "+current().name+" steps in.");}else{state.team.forEach(function(m){m.hp=Math.max(1,Math.ceil(m.maxHp*.35))});log("Your team is exhausted. You wake up at the Pokémon Centre.");setTimeout(finishBattle,1100);return}}
+ else log(wild.name+" strikes back for "+damage+" damage!");
+ renderBattle();
+}
+function attack(){if(!wild||busy)return;busy=true;var p=current();var damage=Math.max(3,p.atk-Math.floor(wild.def*.35)+Math.floor(Math.random()*7));wild.hp=Math.max(0,wild.hp-damage);renderBattle();if(wild.hp<=0){state.wins++;p.xp+=12+wild.level*3;log("You defeated "+wild.name+"! "+p.name+" gained experience.");if(p.xp>=p.level*20){p.xp=0;p.level++;p.maxHp+=5;p.hp=Math.min(p.maxHp,p.hp+10);p.atk+=2;log(p.name+" grew to level "+p.level+"!")}state.trainerLevel=1+Math.floor(state.wins/3);setTimeout(function(){finishBattle();busy=false;},1000);return}log(p.name+" used Quick Attack for "+damage+" damage!");setTimeout(function(){enemyTurn();busy=false;},650)}
+function catchMon(){if(!wild||busy)return;if(state.balls<=0){log("You're out of Poké Balls!");return}state.balls--;var chance=.25+(1-wild.hp/wild.maxHp)*.58;if(Math.random()<chance){var caught=Object.assign({},wild);caught.hp=Math.max(1,caught.hp);if(state.team.length<6){state.team.push(caught);log("Gotcha! "+caught.name+" joined your team!")}else{log("Gotcha! "+caught.name+" was sent to your PC storage.");}if(state.dex.indexOf(caught.name)<0)state.dex.push(caught.name);state.wins++;renderBattle();setTimeout(finishBattle,1100)}else{log(wild.name+" broke free!");busy=true;setTimeout(function(){enemyTurn();busy=false},650)}renderBattle()}
+function runAway(){if(busy)return;log("You got away safely!");setTimeout(finishBattle,350)}
+function switchMon(){if(state.team.length<2)return;for(var i=1;i<=state.team.length;i++){var n=(active+i)%state.team.length;if(state.team[n].hp>0){active=n;renderBattle();log("Go, "+current().name+"!");return}}}
+function renderTeam(){
+ var root=document.getElementById("team");document.getElementById("teamCount").textContent=state.team.length+"/6";document.getElementById("trainerLevel").textContent="Adventure Lv. "+state.trainerLevel;document.getElementById("badgeCount").textContent=state.dex.length+" caught";
+ if(!state.team.length){root.innerHTML='<div class="empty">No Pokémon yet. Explore the tall grass to meet your first partner.</div>'}else{root.innerHTML=state.team.map(function(m,i){return '<div class="mon"><img src="'+sprite(m.id)+'" alt=""><div class="mon-info"><b>'+m.name+'</b><small>Lv. '+m.level+' · '+m.hp+'/'+m.maxHp+' HP</small><div class="hp"><i style="width:'+(m.hp/m.maxHp*100)+'%"></i></div></div></div>'}).join("")}
+ document.getElementById("dex").innerHTML=state.dex.length?state.dex.map(function(n){return "<span>"+n+"</span>"}).join(""):'<span>Not discovered yet</span>';
+}
+function notify(s){var t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1800)}
+function save(){try{localStorage.setItem("wildbound-save",JSON.stringify(state));notify("Adventure saved on this device.")}catch(e){notify("Save unavailable in this browser.")}}
+function load(){try{var s=JSON.parse(localStorage.getItem("wildbound-save")||"null");if(s&&s.team){state=s;state.team=state.team||[];state.dex=state.dex||[];renderTeam()}}catch(e){}}
+function newGame(){if(!confirm("Start a new adventure? Your current local save will be replaced."))return;localStorage.removeItem("wildbound-save");state={x:9,y:8,dir:"down",steps:0,team:[],dex:[],wins:0,balls:8,trainerLevel:1};renderTeam();drawWorld();notify("A new adventure begins!")}
+document.addEventListener("keydown",function(e){var k=e.key.toLowerCase(),d={arrowup:"up",w:"up",arrowdown:"down",s:"down",arrowleft:"left",a:"left",arrowright:"right",d:"right"}[k];if(d){e.preventDefault();move(d)}});
+document.querySelectorAll("[data-dir]").forEach(function(b){var timer=null;b.addEventListener("pointerdown",function(e){e.preventDefault();move(b.dataset.dir);timer=setInterval(function(){move(b.dataset.dir)},160)});["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,function(){clearInterval(timer)})})});
+document.getElementById("attackBtn").onclick=attack;document.getElementById("ballBtn").onclick=catchMon;document.getElementById("runBtn").onclick=runAway;document.getElementById("switchBtn").onclick=switchMon;document.getElementById("saveBtn").onclick=save;document.getElementById("newBtn").onclick=newGame;
+document.getElementById("closeBattle").onclick=runAway;
+makeMap();load();drawWorld();renderTeam();
+})();
+</script>
+</body>
+</html>
