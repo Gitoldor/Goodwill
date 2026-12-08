@@ -144,7 +144,8 @@ function setup(){
 function controls(){
  addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.key===" "){e.preventDefault();fireBeam();}if(e.key==="Shift")boosting=true;if(e.key.toLowerCase()==="m")megaEvolve();if(e.key.toLowerCase()==="p")togglePause();});
  addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;if(e.key==="Shift")boosting=false;});
- $("play").onclick=startGame;$("mega").onclick=megaEvolve;$("beam").onclick=fireBeam;$("pause").onclick=togglePause;$("boost").onpointerdown=()=>boosting=true;$("boost").onpointerup=$("boost").onpointercancel=()=>boosting=false;\n $("climb").onpointerdown=()=>touchVertical=1;$("climb").onpointerup=$("climb").onpointercancel=()=>touchVertical=0;$("dive").onpointerdown=()=>touchVertical=-1;$("dive").onpointerup=$("dive").onpointercancel=()=>touchVertical=0;
+ $("play").onclick=startGame;$("mega").onclick=megaEvolve;$("beam").onclick=fireBeam;$("pause").onclick=togglePause;$("boost").onpointerdown=()=>boosting=true;$("boost").onpointerup=$("boost").onpointercancel=()=>boosting=false;
+ $("climb").onpointerdown=()=>touchVertical=1;$("climb").onpointerup=$("climb").onpointercancel=()=>touchVertical=0;$("dive").onpointerdown=()=>touchVertical=-1;$("dive").onpointerup=$("dive").onpointercancel=()=>touchVertical=0;
  const stick=$("stick"),nub=$("nub");let active=false;
  stick.addEventListener("pointerdown",e=>{active=true;stick.setPointerCapture(e.pointerId);moveStick(e);});
  stick.addEventListener("pointermove",e=>{if(active)moveStick(e);});
