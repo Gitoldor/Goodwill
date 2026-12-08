@@ -17,9 +17,9 @@
  <div class="reticle"></div>
  <div class="centerMsg" id="intro"><h1>RULER<br>OF SKIES</h1><p>THE CLOUD KINGDOM IS YOURS.<br>AWAKEN THE SKY SERPENT. FIND THE INVADER.</p></div>
  <div class="start panel" id="start"><button class="btn" id="play">AWAKEN RAYQUAZA</button><p class="foot">A 3D aerial boss encounter · keyboard + touch supported</p></div>
- <div class="actions hidden" id="actions"><button class="btn mega" id="mega">MEGA ASCENSION</button><button class="btn beam" id="beam">HYPER BEAM</button><button class="btn small" id="boost">AFTERBURNER · SHIFT</button><button class="btn small" id="pause">PAUSE</button></div>
+ <div class="actions hidden" id="actions"><button class="btn mega" id="mega">MEGA ASCENSION</button><button class="btn beam" id="beam">HYPER BEAM</button><button class="btn small" id="climb">CLIMB ▲</button><button class="btn small" id="dive">DIVE ▼</button><button class="btn small" id="boost">AFTERBURNER · SHIFT</button><button class="btn small" id="pause">PAUSE</button></div>
  <div class="touch" id="stick"><div class="nub" id="nub"></div></div>
- <div class="hint hidden" id="hint">WASD / ARROWS · steer · SPACE · dive/ascend · SHIFT · boost</div>
+ <div class="hint hidden" id="hint">W/S throttle · A/D steer · Q/E altitude · SPACE beam · SHIFT boost</div>
  <div class="toast" id="toast"></div>
 </div>
 <script type="module">
@@ -31,7 +31,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 
 const $=id=>document.getElementById(id);
 let scene,camera,renderer,composer,clock,ray,head,bodyParts=[],fins=[],deoxys,beamLine,beamGlow,clouds=[],isPlaying=false,isPaused=false,mega=false,bossActive=false,bossHP=100,beamCooldown=0,boosting=false;
-let yaw=0,pitch=0,roll=0,speed=0,altitude=42,turnInput=0,thrustInput=0,verticalInput=0,drag={x:0,y:0},keys={};
+let yaw=0,pitch=0,roll=0,speed=0,altitude=42,turnInput=0,thrustInput=0,verticalInput=0,touchVertical=0,drag={x:0,y:0},keys={};
 const clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp;
 const v=(x,y,z)=>new THREE.Vector3(x,y,z);
 function mat(color,metal=0,rough=.35,emissive=0){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,emissive:color,emissiveIntensity:emissive});}
@@ -43,9 +43,9 @@ function makeSerpent(){
  for(let i=0;i<42;i++){
   const t=i/41,rad=(1-t)*.82+.12;
   const part=sphere(ray,new THREE.SphereGeometry(1,20,14),i%3===0?jade:dark,v(0,0,0),[rad,rad*.92,1.0]);
-  part.userData.t=t;bodyParts.push(part);
+  part.userData.t=t;part.userData.baseScale=part.scale.clone();bodyParts.push(part);
   if(i>3&&i<37&&i%3===0){
-   const ridge=sphere(ray,new THREE.SphereGeometry(1,12,8),gold,v(0,0,0),[rad*.28,rad*.8,rad*.18]);ridge.userData.t=t;ridge.userData.ridge=true;bodyParts.push(ridge);
+   const ridge=sphere(ray,new THREE.SphereGeometry(1,12,8),gold,v(0,0,0),[rad*.28,rad*.8,rad*.18]);ridge.userData.t=t;ridge.userData.ridge=true;ridge.userData.baseScale=ridge.scale.clone();bodyParts.push(ridge);
   }
  }
  // Head and crown horns
@@ -79,7 +79,7 @@ function spinePoint(t,time){
 function updateSerpent(time){
  const s=mega?1.75:1;
  ray.scale.setScalar(s);
- for(const p of bodyParts){const t=p.userData.t,pt=spinePoint(t,time);if(p.userData.ridge){p.position.copy(pt).add(v(0,.32*s,0));p.rotation.y=yaw;}else{p.position.copy(pt);p.scale.setScalar((1-t*.78)*(mega?1.2:1));}}
+ for(const p of bodyParts){const t=p.userData.t,pt=spinePoint(t,time);if(p.userData.ridge){p.position.copy(pt).add(v(0,.32*s,0));p.rotation.y=yaw;p.scale.copy(p.userData.baseScale).multiplyScalar(mega?1.2:1);}else{p.position.copy(pt);p.scale.copy(p.userData.baseScale).multiplyScalar(mega?1.2:1);}}
  head.position.copy(spinePoint(0,time));head.rotation.set(-pitch,yaw,roll);
  fins.forEach((f,i)=>{f.rotation.y=Math.sin(time*3+i)*.12;});
 }
@@ -144,7 +144,7 @@ function setup(){
 function controls(){
  addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.key===" "){e.preventDefault();fireBeam();}if(e.key==="Shift")boosting=true;if(e.key.toLowerCase()==="m")megaEvolve();if(e.key.toLowerCase()==="p")togglePause();});
  addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;if(e.key==="Shift")boosting=false;});
- $("play").onclick=startGame;$("mega").onclick=megaEvolve;$("beam").onclick=fireBeam;$("pause").onclick=togglePause;$("boost").onpointerdown=()=>boosting=true;$("boost").onpointerup=$("boost").onpointercancel=()=>boosting=false;
+ $("play").onclick=startGame;$("mega").onclick=megaEvolve;$("beam").onclick=fireBeam;$("pause").onclick=togglePause;$("boost").onpointerdown=()=>boosting=true;$("boost").onpointerup=$("boost").onpointercancel=()=>boosting=false;\n $("climb").onpointerdown=()=>touchVertical=1;$("climb").onpointerup=$("climb").onpointercancel=()=>touchVertical=0;$("dive").onpointerdown=()=>touchVertical=-1;$("dive").onpointerup=$("dive").onpointercancel=()=>touchVertical=0;
  const stick=$("stick"),nub=$("nub");let active=false;
  stick.addEventListener("pointerdown",e=>{active=true;stick.setPointerCapture(e.pointerId);moveStick(e);});
  stick.addEventListener("pointermove",e=>{if(active)moveStick(e);});
@@ -158,7 +158,7 @@ function update(dt,time){
  beamCooldown=Math.max(0,beamCooldown-dt);
  const left=(keys.a||keys.arrowleft?1:0),right=(keys.d||keys.arrowright?1:0),up=(keys.w||keys.arrowup?1:0),down=(keys.s||keys.arrowdown?1:0);
  turnInput=clamp(left-right+drag.x,-1,1);thrustInput=clamp(up-down-drag.y*.35,-1,1);
- verticalInput=(keys.q?1:0)-(keys.e?1:0);
+ verticalInput=(keys.q?1:0)-(keys.e?1:0)+touchVertical;
  yaw+=turnInput*dt*(boosting?1.45:1.05);
  pitch=clamp(pitch+(-thrustInput*.42-pitch*.12)*dt,-.72,.72);
  if(verticalInput)altitude=clamp(altitude+verticalInput*55*dt,8,240);
