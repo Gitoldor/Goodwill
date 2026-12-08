@@ -16,9 +16,30 @@
 <div class="overlay" id="battle"><div class="dialog"><div class="dialog-head"><h2 id="battleTitle">A wild Pokémon appeared!</h2><button class="close" id="closeBattle">×</button></div><div class="battlefield"><div class="fighter"><img id="mySprite"><b id="myName">Your Pokémon</b><small id="myHpText"></small><div class="hp"><i id="myHp"></i></div></div><div class="fighter"><img id="wildSprite"><b id="wildName">Wild Pokémon</b><small id="wildHpText"></small><div class="hp"><i id="wildHp"></i></div></div></div><div class="log" id="battleLog">Choose an action.</div><div class="battle-actions"><button class="primary" id="attack">QUICK ATTACK</button><button id="catch">THROW POKÉ BALL</button><button id="run">RUN AWAY</button><button id="switch">SWITCH PARTNER</button></div></div></div>
 <div class="overlay" id="teamOverlay"><div class="dialog"><div class="dialog-head"><h2>YOUR TEAM</h2><button class="close" id="teamClose">CLOSE</button></div><div id="teamList" style="display:grid;gap:8px;margin-top:14px"></div></div></div>
 <div class="toast" id="toast"></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>
+(function(){
+ const loading=document.getElementById("loading");
+ function showBootError(message){
+  loading.classList.remove("hide");
+  loading.style.display="grid";
+  loading.style.padding="24px";
+  loading.style.textAlign="center";
+  loading.style.lineHeight="1.6";
+  loading.innerHTML="<div><b>GAME COULD NOT START</b><br><span style='font-size:11px;letter-spacing:0;color:#c7d9c2'>"+String(message||"Unknown startup error").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))+"</span><br><button onclick='location.reload()' style='margin-top:16px;padding:12px 18px;border:0;border-radius:12px;background:#c7f29b;color:#142115;font-weight:900'>RETRY</button></div>";
+ }
+ window.addEventListener("error",e=>showBootError(e.message||"Script error"));
+ window.addEventListener("unhandledrejection",e=>showBootError(e.reason&&e.reason.message||e.reason||"Module loading failed"));
+ window.__wildboundBootError=showBootError;
+})();
+</script>
 <script type="module">
-import * as THREE from "three";
+let THREE;
+try {
+ THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+} catch(primaryError) {
+ try { THREE=await import("https://unpkg.com/three@0.160.0/build/three.module.js"); }
+ catch(backupError) { throw new Error("Could not download the 3D engine. Check your internet connection and reload."); }
+}
 const root=document.getElementById("game");
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ac9db);scene.fog=new THREE.Fog(0x9ac9db,32,105);
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,180);
