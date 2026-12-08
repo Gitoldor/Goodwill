@@ -183,6 +183,19 @@ function update(dt,time){
  $("flightStat").textContent=(mega?"MEGA ASCENSION":"SERPENT FLIGHT")+" · "+(boosting?"AFTERBURNER":"CRUISE");
 }
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt,t);if(isPlaying&&!isPaused){const d=deoxys.position.distanceTo(ray.position);if(d<100&&bossActive){} }composer.render();}
-makeWorld();setup();controls();loop();
+// Bind the start button before WebGL initialization so a graphics failure cannot make it dead.
+controls();
+try{makeWorld();setup();loop();}
+catch(error){
+ const box=document.createElement("div");
+ box.style.cssText="position:fixed;z-index:99;inset:0;background:#07111e;color:#eaf6ff;display:grid;place-content:center;text-align:center;padding:28px;font:14px system-ui";
+ box.innerHTML='<h2 style="color:#baffd9;letter-spacing:.12em">3D ENGINE FAILED</h2><p style="max-width:340px;line-height:1.6">Your browser could not start the 3D graphics engine.</p><pre style="white-space:pre-wrap;color:#ffb8b8;font-size:11px"></pre><button style="margin:18px auto;padding:14px 24px;border:0;border-radius:12px;font-weight:800" onclick="location.reload()">RETRY</button>';
+ box.querySelector("pre").textContent=error&&error.message?error.message:String(error);
+ document.body.appendChild(box);
+}
+window.addEventListener("unhandledrejection",event=>{
+ const box=document.createElement("div");box.style.cssText="position:fixed;z-index:100;inset:auto 12px 12px;background:#351d27;color:white;padding:14px;border-radius:12px;font:12px system-ui";
+ box.textContent="ENGINE ERROR: "+(event.reason&&event.reason.message?event.reason.message:String(event.reason));document.body.appendChild(box);
+});
 </script>
 </body></html>
