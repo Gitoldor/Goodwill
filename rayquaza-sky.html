@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07111e"><title>RAYQUAZA — Ruler of the Skies</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111e;color:#eaf6ff}canvas{display:block;position:fixed;inset:0}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3}.top{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand{font-weight:900;letter-spacing:.2em;font-size:12px;color:#b7e6de;text-shadow:0 2px 15px #000}.stat{font-size:11px;letter-spacing:.14em;color:#b8cbd8;margin-top:7px}.pill{background:#06121dbb;border:1px solid #b9e9df55;border-radius:14px;padding:10px 13px;backdrop-filter:blur(14px);min-width:105px}.right{display:flex;gap:8px}.bar{height:5px;background:#263e4b;border-radius:10px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4be0c1,#c4ff9b);border-radius:10px}.boss{position:absolute;top:88px;left:50%;transform:translateX(-50%);width:min(360px,75vw);text-align:center;display:none}.boss .bar i{background:linear-gradient(90deg,#f58bff,#ffdb8b)}.bossname{font-size:11px;letter-spacing:.22em;font-weight:900;color:#f5c8ff}.centerMsg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;width:min(90vw,600px);text-shadow:0 4px 22px #000}.centerMsg h1{font-size:clamp(34px,8vw,76px);line-height:.95;letter-spacing:.12em;margin:0;color:#d7fff3}.centerMsg p{font-size:13px;line-height:1.7;color:#c3d5df;letter-spacing:.08em}.panel{pointer-events:auto;background:#071522d9;border:1px solid #bdeee04d;backdrop-filter:blur(18px);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0008}.start{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);width:min(360px,88vw);text-align:center}.btn{border:0;border-radius:13px;padding:14px 18px;font-weight:900;letter-spacing:.12em;color:#07131d;background:linear-gradient(135deg,#d3ffe8,#75d8c2);cursor:pointer}.btn.secondary{background:#193443;color:#e3f7ff;border:1px solid #9cd6d044}.btn:active{transform:scale(.97)}.actions{position:absolute;right:18px;bottom:22px;display:flex;flex-direction:column;gap:9px;align-items:flex-end;pointer-events:auto}.actions .btn{min-width:132px;padding:13px 14px;font-size:11px}.actions .mega{background:linear-gradient(135deg,#baffd9,#72d4d0);box-shadow:0 0 25px #65e9d055}.actions .beam{background:linear-gradient(135deg,#fff4c2,#ff9ef3)}.actions .small{background:#081a29cc;color:#d8eff8;border:1px solid #b6e5ed55}.hint{position:absolute;bottom:22px;left:18px;font-size:10px;letter-spacing:.1em;color:#c3d9e1;background:#061522aa;padding:10px 12px;border-radius:12px;max-width:48vw}.touch{position:absolute;left:18px;bottom:85px;width:124px;height:124px;border:1px solid #d8fff355;border-radius:50%;background:#0c253b66;pointer-events:auto;touch-action:none;display:none}.nub{position:absolute;width:48px;height:48px;left:37px;top:37px;border-radius:50%;background:#baf9e4aa;border:1px solid #e8fff4;box-shadow:0 0 18px #71e6d966}.reticle{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);opacity:.4}.reticle:before,.reticle:after{content:"";position:absolute;background:#e5fff7}.reticle:before{width:1px;height:24px;left:12px}.reticle:after{height:1px;width:24px;top:12px}.toast{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.15em;background:#071522dd;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .25s}.foot{font-size:10px;color:#7895a7;line-height:1.5}.hidden{display:none!important}
+@media(pointer:coarse){.touch{display:block}.hint{max-width:42vw;font-size:9px}.actions{right:12px;bottom:15px}.actions .btn{min-width:112px;padding:12px 10px}.top{top:10px;left:10px;right:10px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="hud">
+ <div class="top"><div><div class="brand">SKY SOVEREIGN / 01</div><div class="stat" id="flightStat">GROUNDED · WAITING FOR COMMAND</div></div><div class="right"><div class="pill"><div class="stat">ALTITUDE</div><strong id="alt">0000 m</strong></div><div class="pill"><div class="stat">VELOCITY</div><strong id="spd">000 km/h</strong></div></div></div>
+ <div class="boss" id="bossHud"><div class="bossname">DEOXYS · EXTRATERRESTRIAL THREAT</div><div class="bar"><i id="bossBar"></i></div></div>
+ <div class="reticle"></div>
+ <div class="centerMsg" id="intro"><h1>RULER<br>OF SKIES</h1><p>THE CLOUD KINGDOM IS YOURS.<br>AWAKEN THE SKY SERPENT. FIND THE INVADER.</p></div>
+ <div class="start panel" id="start"><button class="btn" id="play">AWAKEN RAYQUAZA</button><p class="foot">A 3D aerial boss encounter · keyboard + touch supported</p></div>
+ <div class="actions hidden" id="actions"><button class="btn mega" id="mega">MEGA ASCENSION</button><button class="btn beam" id="beam">HYPER BEAM</button><button class="btn small" id="boost">AFTERBURNER · SHIFT</button><button class="btn small" id="pause">PAUSE</button></div>
+ <div class="touch" id="stick"><div class="nub" id="nub"></div></div>
+ <div class="hint hidden" id="hint">WASD / ARROWS · steer · SPACE · dive/ascend · SHIFT · boost</div>
+ <div class="toast" id="toast"></div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { Sky } from "three/addons/objects/Sky.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+
+const $=id=>document.getElementById(id);
+let scene,camera,renderer,composer,clock,ray,head,bodyParts=[],fins=[],deoxys,beamLine,beamGlow,clouds=[],isPlaying=false,isPaused=false,mega=false,bossActive=false,bossHP=100,beamCooldown=0,boosting=false;
+let yaw=0,pitch=0,roll=0,speed=0,altitude=42,turnInput=0,thrustInput=0,verticalInput=0,drag={x:0,y:0},keys={};
+const clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp;
+const v=(x,y,z)=>new THREE.Vector3(x,y,z);
+function mat(color,metal=0,rough=.35,emissive=0){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,emissive:color,emissiveIntensity:emissive});}
+function sphere(parent,geo,material,pos,scale){const m=new THREE.Mesh(geo,material);m.position.copy(pos);m.scale.set(...scale);parent.add(m);return m;}
+function makeSerpent(){
+ ray=new THREE.Group();scene.add(ray);
+ const jade=mat(0x12a98e,.62,.24,.13),dark=mat(0x075c62,.55,.3),gold=mat(0xd8bd69,.65,.25,.08),glow=mat(0x7dffe2,.25,.18,1.3),black=mat(0x071923,.2,.15),eye=mat(0xffe5a0,.2,.1,2);
+ // Long muscular segmented body, animated along a living spline.
+ for(let i=0;i<42;i++){
+  const t=i/41,rad=(1-t)*.82+.12;
+  const part=sphere(ray,new THREE.SphereGeometry(1,20,14),i%3===0?jade:dark,v(0,0,0),[rad,rad*.92,1.0]);
+  part.userData.t=t;bodyParts.push(part);
+  if(i>3&&i<37&&i%3===0){
+   const ridge=sphere(ray,new THREE.SphereGeometry(1,12,8),gold,v(0,0,0),[rad*.28,rad*.8,rad*.18]);ridge.userData.t=t;ridge.userData.ridge=true;bodyParts.push(ridge);
+  }
+ }
+ // Head and crown horns
+ head=new THREE.Group();ray.add(head);
+ sphere(head,new THREE.SphereGeometry(1,32,24),jade,v(0,0,0),[1.05,.8,1.28]);
+ sphere(head,new THREE.SphereGeometry(.78,24,16),gold,v(0,-.34,.48),[.76,.25,.72]);
+ for(const side of [-1,1]){
+  const e=sphere(head,new THREE.SphereGeometry(.18,20,16),black,v(side*.68,.27,.48),[1,.8,.65]);
+  sphere(head,new THREE.SphereGeometry(.095,16,12),eye,v(side*.72,.29,.56),[1,1,.6]);
+  const horn=new THREE.Mesh(new THREE.ConeGeometry(.19,1.25,12),gold);horn.position.set(side*.58,.9,-.35);horn.rotation.z=-side*.38;head.add(horn);
+  const whisk=new THREE.Mesh(new THREE.ConeGeometry(.09,1.3,10),jade);whisk.position.set(side*.9,-.25,.9);whisk.rotation.z=side*1.2;head.add(whisk);
+ }
+ // swept fins along the neck and tail, with ribbed membranes
+ function fin(x,y,z,scale,rot){
+  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=rot;ray.add(g);
+  const shape=new THREE.Shape();shape.moveTo(0,0);shape.quadraticCurveTo(.25,.8,.95,1.35);shape.quadraticCurveTo(.8,.45,1.1,-.12);shape.quadraticCurveTo(.42,-.32,0,0);
+  const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape,14),mat(0x0b887c,.3,.3,.18));mesh.scale.setScalar(scale);g.add(mesh);
+  for(let k=0;k<4;k++){const line=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.95*scale,6),gold);line.position.set((.16+k*.16)*scale,.28*scale,0);line.rotation.z=-.52;g.add(line);}
+  fins.push(g);
+ }
+ fin(-.7,.1,-.4,.95,.25);fin(.7,.1,-.4,.95,-.25);fin(-.35,.1,-4,.65,.5);fin(.35,.1,-4,.65,-.5);
+ ray.scale.setScalar(1);
+}
+function spinePoint(t,time){
+ const length=mega?23:16;
+ const z=2-t*length;
+ const wave=Math.sin(time*1.6-t*8)*(.32+t*.5);
+ const sway=Math.sin(time*.7-t*3)*(.55+t*.5);
+ return v(Math.sin(yaw)*(-t*length)+sway,Math.sin(pitch)*(-t*length)+Math.sin(time*2-t*10)*(.18+t*.3),z+wave);
+}
+function updateSerpent(time){
+ const s=mega?1.75:1;
+ ray.scale.setScalar(s);
+ for(const p of bodyParts){const t=p.userData.t,pt=spinePoint(t,time);if(p.userData.ridge){p.position.copy(pt).add(v(0,.32*s,0));p.rotation.y=yaw;}else{p.position.copy(pt);p.scale.setScalar((1-t*.78)*(mega?1.2:1));}}
+ head.position.copy(spinePoint(0,time));head.rotation.set(-pitch,yaw,roll);
+ fins.forEach((f,i)=>{f.rotation.y=Math.sin(time*3+i)*.12;});
+}
+function makeClouds(){
+ const cloudMat=new THREE.MeshStandardMaterial({color:0xe6f5ff,roughness:1,transparent:true,opacity:.78});
+ for(let i=0;i<65;i++){
+  const g=new THREE.Group();const x=(Math.random()-.5)*900,z=(Math.random()-.5)*900,y=30+Math.random()*160;
+  for(let j=0;j<5;j++){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),cloudMat);m.position.set((Math.random()-.5)*18,(Math.random()-.5)*5,(Math.random()-.5)*12);m.scale.set(5+Math.random()*8,2+Math.random()*3,4+Math.random()*7);g.add(m);}
+  g.position.set(x,y,z);scene.add(g);clouds.push(g);
+ }
+}
+function makeWorld(){
+ scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x9bc7d9,.00065);
+ const sky=new Sky();sky.scale.setScalar(450000);scene.add(sky);
+ const su=sky.material.uniforms;su.turbidity.value=7;su.rayleigh.value=2.4;su.mieCoefficient.value=.006;su.mieDirectionalG.value=.82;
+ const sun=new THREE.Vector3();sun.setFromSphericalCoords(1,THREE.MathUtils.degToRad(82),THREE.MathUtils.degToRad(210));su.sunPosition.value.copy(sun);
+ scene.add(new THREE.HemisphereLight(0xc9edff,0x34515d,2));
+ const sunLight=new THREE.DirectionalLight(0xfff2d5,3.4);sunLight.position.set(-120,180,80);scene.add(sunLight);
+ // distant mountain silhouettes and floating storm towers
+ const mountainMat=mat(0x294d60,.05,.95),snow=mat(0xb5d4d8,0,.9);
+ for(let i=0;i<36;i++){const a=i/36*Math.PI*2,r=230+Math.random()*100,h=45+Math.random()*110;const m=new THREE.Mesh(new THREE.ConeGeometry(22+Math.random()*30,h,6),mountainMat);m.position.set(Math.cos(a)*r,h*.35,Math.sin(a)*r);scene.add(m);}
+ for(let i=0;i<18;i++){const g=new THREE.Group();const rock=new THREE.Mesh(new THREE.ConeGeometry(12+Math.random()*14,35+Math.random()*50,7),mat(0x355767,.2,.8));rock.rotation.z=Math.PI;g.add(rock);const top=new THREE.Mesh(new THREE.CylinderGeometry(7,12,8,7),mat(0x3d796e,.1,.8));top.position.y=20;g.add(top);g.position.set((Math.random()-.5)*500,80+Math.random()*120,(Math.random()-.5)*500);scene.add(g);}
+ makeClouds();
+}
+function makeDeoxys(){
+ deoxys=new THREE.Group();scene.add(deoxys);deoxys.position.set(0,altitude+8,-145);
+ const orange=mat(0xe87954,.35,.3,.25),blue=mat(0x1552a1,.55,.2,.4),purple=mat(0x9a65e9,.4,.22,.4),white=mat(0xe6f8ff,.2,.2,.4);
+ sphere(deoxys,new THREE.SphereGeometry(1,24,18),orange,v(0,0,0),[.85,1.25,.55]);
+ sphere(deoxys,new THREE.SphereGeometry(1,20,14),blue,v(0,.12,.4),[.65,.88,.25]);
+ sphere(deoxys,new THREE.SphereGeometry(.7,20,14),purple,v(0,1.15,0),[.65,.7,.55]);
+ for(const side of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.12,.24,2.5,12),orange);arm.position.set(side*1.1,-.05,0);arm.rotation.z=side*.45;deoxys.add(arm);
+  const tent=new THREE.Mesh(new THREE.ConeGeometry(.17,2.4,10),blue);tent.position.set(side*1.6,-1.45,.2);tent.rotation.z=side*.5;deoxys.add(tent);
+  sphere(deoxys,new THREE.SphereGeometry(.13,12,8),white,v(side*.28,1.25,.48),[1,1,.45]);
+ }
+ const core=sphere(deoxys,new THREE.SphereGeometry(.28,20,16),mat(0xff4fe2,.2,.12,3),v(0,0,.7),[1,1,1]);core.userData.core=true;
+}
+function createBeam(){
+ const geo=new THREE.CylinderGeometry(.42,.12,1,16,1,true);const material=new THREE.MeshBasicMaterial({color:0x9fffff,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+ beamLine=new THREE.Mesh(geo,material);beamLine.visible=false;scene.add(beamLine);
+ const glow=new THREE.Mesh(new THREE.CylinderGeometry(.9,.4,1,16,1,true),new THREE.MeshBasicMaterial({color:0x46aaff,transparent:true,opacity:.28,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));glow.visible=false;scene.add(glow);beamGlow=glow;
+}
+function fireBeam(){
+ if(!isPlaying||isPaused||beamCooldown>0||!bossActive){toast("NO TARGET IN RANGE");return;}
+ beamCooldown=3.2;const from=head.getWorldPosition(v(0,0,0)).add(v(0,0,1.3));const to=deoxys.position.clone().add(v(0,.1,0));const dir=to.clone().sub(from);const len=dir.length();
+ beamLine.position.copy(from).addScaledVector(dir,.5);beamLine.quaternion.setFromUnitVectors(v(0,1,0),dir.clone().normalize());beamLine.scale.set(1,len,1);beamLine.visible=true;
+ beamGlow.position.copy(beamLine.position);beamGlow.quaternion.copy(beamLine.quaternion);beamGlow.scale.set(1.8,len,1.8);beamGlow.visible=true;
+ bossHP=Math.max(0,bossHP-(mega?42:25));$("bossBar").style.width=bossHP+"%";toast("HYPER BEAM · DIRECT HIT");
+ if(bossHP<=0){bossActive=false;$("bossHud").style.display="none";toast("DEOXYS DEFEATED · SKY SOVEREIGN");}
+ setTimeout(()=>{if(beamLine){beamLine.visible=false;beamGlow.visible=false;}},480);
+}
+function toast(msg){const el=$("toast");el.textContent=msg;el.style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.opacity=0,1700);}
+function startGame(){isPlaying=true;$("start").classList.add("hidden");$("intro").classList.add("hidden");$("actions").classList.remove("hidden");$("hint").classList.remove("hidden");bossActive=true;$("bossHud").style.display="block";toast("THE SKY SERPENT AWAKENS");}
+function megaEvolve(){if(mega){toast("MEGA FORM ALREADY ACTIVE");return;}mega=true;speed=Math.max(speed,105);$("mega").textContent="MEGA FORM · ACTIVE";$("mega").disabled=true;toast("MEGA RAYQUAZA · ASCENDED");}
+function togglePause(){if(!isPlaying)return;isPaused=!isPaused;$("pause").textContent=isPaused?"RESUME":"PAUSE";toast(isPaused?"FLIGHT PAUSED":"RESUMING");}
+function setup(){
+ camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,5000);camera.position.set(0,altitude+7,18);
+ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;document.body.appendChild(renderer.domElement);
+ composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.55,.65,.82));
+ clock=new THREE.Clock();makeSerpent();makeDeoxys();createBeam();
+}
+function controls(){
+ addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.key===" "){e.preventDefault();fireBeam();}if(e.key==="Shift")boosting=true;if(e.key.toLowerCase()==="m")megaEvolve();if(e.key.toLowerCase()==="p")togglePause();});
+ addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;if(e.key==="Shift")boosting=false;});
+ $("play").onclick=startGame;$("mega").onclick=megaEvolve;$("beam").onclick=fireBeam;$("pause").onclick=togglePause;$("boost").onpointerdown=()=>boosting=true;$("boost").onpointerup=$("boost").onpointercancel=()=>boosting=false;
+ const stick=$("stick"),nub=$("nub");let active=false;
+ stick.addEventListener("pointerdown",e=>{active=true;stick.setPointerCapture(e.pointerId);moveStick(e);});
+ stick.addEventListener("pointermove",e=>{if(active)moveStick(e);});
+ function moveStick(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.min(42,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);drag.x=Math.cos(a)*d/42;drag.y=Math.sin(a)*d/42;nub.style.transform="translate("+drag.x*42+"px,"+drag.y*42+"px)";}
+ function release(){active=false;drag.x=drag.y=0;nub.style.transform="translate(0,0)";}
+ stick.addEventListener("pointerup",release);stick.addEventListener("pointercancel",release);
+ addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
+}
+function update(dt,time){
+ if(!isPlaying||isPaused)return;
+ beamCooldown=Math.max(0,beamCooldown-dt);
+ const left=(keys.a||keys.arrowleft?1:0),right=(keys.d||keys.arrowright?1:0),up=(keys.w||keys.arrowup?1:0),down=(keys.s||keys.arrowdown?1:0);
+ turnInput=clamp(left-right+drag.x,-1,1);thrustInput=clamp(up-down-drag.y*.35,-1,1);
+ verticalInput=(keys.q?1:0)-(keys.e?1:0);
+ yaw+=turnInput*dt*(boosting?1.45:1.05);
+ pitch=clamp(pitch+(-thrustInput*.42-pitch*.12)*dt,-.72,.72);
+ if(verticalInput)altitude=clamp(altitude+verticalInput*55*dt,8,240);
+ const targetSpeed=boosting?250:(mega?185:115);
+ speed=lerp(speed,Math.max(0,targetSpeed*(.48+Math.max(0,thrustInput)*.52)),1-Math.exp(-dt*1.25));
+ const forward=v(Math.sin(yaw),Math.sin(pitch),-Math.cos(yaw)).normalize();
+ const travel=speed*dt*.17;
+ ray.position.addScaledVector(forward,travel);ray.position.y=altitude;
+ // world wraps softly around the player; clouds drift to preserve scale.
+ if(ray.position.length()>520)ray.position.multiplyScalar(.25);
+ deoxys.position.x=ray.position.x+Math.sin(time*.7)*15;
+ deoxys.position.y=altitude+8+Math.sin(time*1.6)*4;
+ deoxys.position.z=ray.position.z-145+Math.cos(time*.5)*12;
+ deoxys.rotation.y=Math.sin(time*.5)*.4;deoxys.rotation.x=Math.sin(time*1.2)*.08;
+ updateSerpent(time);
+ const target=ray.position.clone().add(v(0,1,0));
+ const camOffset=v(Math.sin(yaw)*12,7+pitch*5,Math.cos(yaw)*15);
+ camera.position.lerp(ray.position.clone().add(camOffset),1-Math.exp(-dt*2.4));camera.lookAt(target);
+ clouds.forEach((c,i)=>{if(c.position.distanceTo(ray.position)>420){c.position.x=ray.position.x+(Math.random()-.5)*650;c.position.z=ray.position.z+(Math.random()-.5)*650;}});
+ $("alt").textContent=Math.round(altitude*12)+" m";$("spd").textContent=Math.round(speed*3.6)+" km/h";
+ $("flightStat").textContent=(mega?"MEGA ASCENSION":"SERPENT FLIGHT")+" · "+(boosting?"AFTERBURNER":"CRUISE");
+}
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt,t);if(isPlaying&&!isPaused){const d=deoxys.position.distanceTo(ray.position);if(d<100&&bossActive){} }composer.render();}
+makeWorld();setup();controls();loop();
+</script>
+</body></html>
