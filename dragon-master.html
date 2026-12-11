@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07121d">
+<title>DRAGON MASTER — Rise of the Skyborn</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07121d;color:#effaff}canvas{display:block;position:fixed;inset:0;touch-action:none}
+#ui{position:fixed;inset:0;z-index:4;pointer-events:none}.top{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.brand{font-size:11px;font-weight:950;letter-spacing:.24em;color:#d4f5ef;text-shadow:0 2px 14px #000}.sub{font-size:9px;letter-spacing:.16em;color:#9bb7c4;margin-top:5px}.stats{display:flex;gap:7px}.stat{min-width:82px;padding:9px 11px;border:1px solid #d2f8ef24;border-radius:13px;background:#061522bb;backdrop-filter:blur(12px)}.stat small{display:block;color:#8daab9;font-size:8px;letter-spacing:.15em}.stat b{font-size:14px}.meter{height:4px;background:#1b3441;border-radius:9px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5de3c4,#d8ff9d);border-radius:9px;transition:width .2s}.quest{position:absolute;top:88px;left:16px;padding:10px 13px;border-radius:12px;background:#061522b8;border:1px solid #d2f8ef22;max-width:230px}.quest small{font-size:8px;letter-spacing:.2em;color:#8eb6c3}.quest b{display:block;font-size:11px;margin-top:4px}.boss{position:absolute;top:86px;left:50%;transform:translateX(-50%);width:min(310px,62vw);display:none;text-align:center}.boss b{font-size:9px;letter-spacing:.18em;color:#ffc4a6}.boss .meter{height:6px}.boss .meter i{background:linear-gradient(90deg,#ff745f,#ffdb9c)}.bottom{position:absolute;right:14px;bottom:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:auto}.btn{border:1px solid #d9fff044;border-radius:13px;padding:12px 15px;font-size:10px;font-weight:900;letter-spacing:.1em;color:#eafffb;background:#071a27d9;backdrop-filter:blur(12px);cursor:pointer;touch-action:manipulation}.btn:active{transform:scale(.96)}.btn.primary{color:#06151c;background:linear-gradient(135deg,#d6ffe9,#70d7bf);border:0;box-shadow:0 5px 24px #65e6cb25}.btn.mega{color:#16111c;background:linear-gradient(135deg,#fff0a8,#ff8fd0);border:0;box-shadow:0 0 28px #f58acb44}.btn:disabled{opacity:.5}.row{display:flex;gap:7px}.hint{position:absolute;bottom:17px;left:16px;max-width:52vw;color:#bdd5df;background:#061522bb;border:1px solid #d2f8ef20;border-radius:12px;padding:10px 12px;font-size:9px;line-height:1.55;letter-spacing:.04em}.center{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:min(600px,90vw);text-align:center;text-shadow:0 4px 28px #000}.center h1{font-size:clamp(38px,9vw,78px);line-height:.9;letter-spacing:.12em;margin:0;color:#e0fff5}.center p{font-size:11px;letter-spacing:.16em;line-height:1.8;color:#c0d7df}.panel{pointer-events:auto;position:absolute;left:50%;top:68%;transform:translate(-50%,-50%);width:min(350px,88vw);padding:18px;text-align:center;border:1px solid #c7fff033;border-radius:20px;background:#071722dc;backdrop-filter:blur(18px);box-shadow:0 20px 70px #0008}.panel p{font-size:10px;color:#a8c0cc;line-height:1.6}.touch{position:absolute;left:18px;bottom:78px;width:124px;height:124px;border-radius:50%;border:1px solid #d8fff366;background:#0a253a88;pointer-events:auto;touch-action:none;display:none}.nub{position:absolute;left:37px;top:37px;width:48px;height:48px;border-radius:50%;background:#b9f9e4cc;border:1px solid #effff8;box-shadow:0 0 18px #71e6d966}.toast{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);padding:11px 17px;background:#071722e8;border:1px solid #d5fff044;border-radius:12px;font-size:10px;letter-spacing:.15em;opacity:0;transition:opacity .2s;white-space:nowrap}.hidden{display:none!important}.loader{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#07121d;z-index:10}.loader b{letter-spacing:.22em;color:#d9fff3}.loader small{margin-top:9px;color:#8daab9;font-size:10px}
+@media(pointer:coarse){.touch{display:block}.bottom{right:10px;bottom:12px}.btn{padding:12px 11px;font-size:9px}.hint{font-size:8px;max-width:44vw}.top{top:9px;left:10px;right:10px}.stat{min-width:68px;padding:8px}.quest{top:77px;left:10px}.center{top:39%}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="loader" id="loader"><b>SUMMONING THE SKYBORN</b><small>Loading the dragon and its world…</small></div>
+<div id="ui">
+ <div class="top"><div><div class="brand">DRAGON MASTER</div><div class="sub" id="state">THE SKYBORN FRONTIER · PROLOGUE</div></div><div class="stats"><div class="stat"><small>VITALITY</small><b id="hp">100</b><div class="meter"><i id="hpbar"></i></div></div><div class="stat"><small>DRAGON XP</small><b id="xp">0</b></div></div></div>
+ <div class="quest" id="quest"><small>YOUR FIRST OATH</small><b id="questText">Collect 3 sky crystals · 0 / 3</b></div>
+ <div class="boss" id="bossHud"><b id="bossName">ANCIENT STORM WYRM</b><div class="meter"><i id="bossBar"></i></div></div>
+ <div class="center" id="intro"><h1>DRAGON<br>MASTER</h1><p>CLAIM THE SKY. BOND WITH A DRAGON.<br>AWAKEN ITS TRUE FORM.</p></div>
+ <div class="panel" id="start"><button class="btn primary" id="play">ENTER THE FRONTIER</button><p>Explore the floating isles, collect ancient crystals and defeat the guardian. Your dragon can Mega Evolve.</p></div>
+ <div class="bottom hidden" id="actions"><button class="btn mega" id="mega">✦ MEGA EVOLVE</button><div class="row"><button class="btn" id="fire">FIRE BREATH</button><button class="btn" id="dash">SKY DASH</button></div><div class="row"><button class="btn" id="up">ASCEND ▲</button><button class="btn" id="down">DESCEND ▼</button></div><button class="btn" id="pause">PAUSE</button></div>
+ <div class="touch" id="stick"><div class="nub" id="nub"></div></div>
+ <div class="hint hidden" id="hint">WASD / arrows · Q/E altitude · SPACE fire · SHIFT dash · M Mega Evolve</div>
+ <div class="toast" id="toast"></div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const $=id=>document.getElementById(id);
+const clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp;
+const MODEL_URL="https://raw.githubusercontent.com/euuuuuuan/cairnfall-public/main/assets/vendor/quaternius_monsters/Dragon.glb";
+let scene,camera,renderer,clock,dragon,dragonVisual,mixer,actions={},activeAction,boss,bossVisual,world=[],crystals=[],projectiles=[];
+let started=false,paused=false,mega=false,hp=100,xp=0,crystalCount=0,bossHP=100,bossActive=false,fireCooldown=0,dashTime=0;
+let yaw=0,pitch=0,speed=0,altitude=24,turn=0,thrust=0,vertical=0,stick={x:0,y:0},keys={},touchVertical=0;
+const v=(x,y,z)=>new THREE.Vector3(x,y,z);
+function material(color,rough=.75,metal=0,emissive=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,emissive:color,emissiveIntensity:emissive});}
+function makeWorld(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x8ac7dc);scene.fog=new THREE.Fog(0x8ac7dc,180,850);
+ const hemi=new THREE.HemisphereLight(0xdff8ff,0x324c60,2.1);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xfff0d5,2.3);sun.position.set(-100,180,70);scene.add(sun);
+ const skyGeo=new THREE.SphereGeometry(900,24,16);const skyMat=new THREE.MeshBasicMaterial({color:0x83c4dd,side:THREE.BackSide});scene.add(new THREE.Mesh(skyGeo,skyMat));
+ // Floating island chain: large central island and distant stepping stones.
+ const rockMat=material(0x465b63,1),grassMat=material(0x477d65,.95),pathMat=material(0xb49b70,1);
+ function island(x,y,z,r,h){
+  const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);world.push(g);
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(r*.92,r*.7,h*.35,9,1),grassMat);top.position.y=h*.18;g.add(top);
+  const base=new THREE.Mesh(new THREE.ConeGeometry(r,h*1.7,9),rockMat);base.position.y=-h*.58;base.rotation.y=.2;g.add(base);
+  const path=new THREE.Mesh(new THREE.CylinderGeometry(r*.42,r*.42,.12,16),pathMat);path.position.y=h*.37+.05;g.add(path);
+  for(let i=0;i<7;i++){const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,2,6),material(0x5c4935));trunk.position.y=1;tree.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.05,2.7,7),material(i%2?0x3e8a6d:0x4c9a78));crown.position.y=2.8;tree.add(crown);const a=i/7*Math.PI*2;tree.position.set(Math.cos(a)*r*.68,h*.37,Math.sin(a)*r*.68);tree.scale.setScalar(.7+Math.random()*.4);g.add(tree);}
+  return g;
+ }
+ island(0,-15,0,48,24);island(105,-4,-110,26,14);island(-120,9,-230,34,18);island(150,23,-330,25,14);island(-170,-8,130,30,18);island(20,50,-470,42,22);
+ for(let i=0;i<20;i++){const cloud=new THREE.Group();for(let j=0;j<4;j++){const m=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshStandardMaterial({color:0xf2fbff,roughness:1,transparent:true,opacity:.48}));m.position.set((Math.random()-.5)*12,(Math.random()-.5)*3,(Math.random()-.5)*8);m.scale.set(6+Math.random()*7,2+Math.random()*2,4+Math.random()*5);cloud.add(m);}cloud.position.set((Math.random()-.5)*600,35+Math.random()*110,(Math.random()-.5)*700);scene.add(cloud);world.push(cloud);}
+ // Floating crystal objectives with soft point lights.
+ for(let i=0;i<3;i++){const g=new THREE.Group();const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(2.1,1),new THREE.MeshStandardMaterial({color:0x70f4e8,metalness:.3,roughness:.15,emissive:0x26d8d0,emissiveIntensity:1.4}));g.add(crystal);const ring=new THREE.Mesh(new THREE.TorusGeometry(3,.08,8,40),material(0xb4fff5,.2,.4,1));ring.rotation.x=Math.PI/2;g.add(ring);g.position.set([72,-90,128][i],35+[16,52,24][i],[-70,-190,-280][i]);g.userData.collected=false;scene.add(g);crystals.push(g);}
+}
+function makeFallbackDragon(){
+ const root=new THREE.Group(),skin=material(0x148e7d,.4,.3,.18),belly=material(0xe0bb79,.65,.05),gold=material(0xf0cf7c,.35,.55,.12);
+ const torso=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),skin);torso.scale.set(1.3,.8,2);root.add(torso);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.42,.7,2.2,12),skin);neck.position.set(0,.8,1.4);neck.rotation.x=-.8;root.add(neck);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.72,20,16),skin);head.position.set(0,1.55,2.25);head.scale.set(1,.75,1.25);root.add(head);
+ for(const s of [-1,1]){const horn=new THREE.Mesh(new THREE.ConeGeometry(.18,.9,8),gold);horn.position.set(s*.43,2.1,2.05);horn.rotation.z=-s*.4;root.add(horn);const eye=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),material(0xffe4a0,.1,0,2));eye.position.set(s*.56,1.7,2.7);root.add(eye);const wing=new THREE.Mesh(new THREE.BufferGeometry(),skin);const sh=new THREE.Shape();sh.moveTo(0,0);sh.quadraticCurveTo(s*1.3,2.8,s*3.1,2.4);sh.quadraticCurveTo(s*2.1,.4,s*.7,-.7);sh.lineTo(0,0);wing.geometry=new THREE.ShapeGeometry(sh,10);wing.position.set(s*.7,.7,-.2);root.add(wing);}
+ for(let i=0;i<4;i++){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,1.3,8),skin);leg.position.set(i%2?-.75:.75,-.75,i<2?1:-1);root.add(leg);}
+ const tail=new THREE.Mesh(new THREE.ConeGeometry(.4,2.8,10),skin);tail.position.set(0,.1,-2.5);tail.rotation.x=-Math.PI/2;root.add(tail);
+ return root;
+}
+async function loadDragon(){
+ const loader=new GLTFLoader();
+ try{
+  const gltf=await new Promise((resolve,reject)=>loader.load(MODEL_URL,resolve,undefined,reject));
+  dragonVisual=gltf.scene;dragonVisual.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();}});
+  const box=new THREE.Box3().setFromObject(dragonVisual),size=box.getSize(v(0,0,0)),max=Math.max(size.x,size.y,size.z)||1;dragonVisual.scale.setScalar(5.6/max);dragonVisual.position.y=-box.min.y*5.6/max;
+  dragon=new THREE.Group();dragon.add(dragonVisual);scene.add(dragon);
+  if(gltf.animations.length){mixer=new THREE.AnimationMixer(dragonVisual);gltf.animations.forEach((clip,i)=>actions[clip.name||"clip"+i]=mixer.clipAction(clip));const idle=Object.keys(actions).find(n=>/idle|fly/i.test(n))||Object.keys(actions)[0];if(idle){activeAction=actions[idle];activeAction.play();}}
+ }catch(error){
+  console.warn("Dragon GLB unavailable; using built-in fallback.",error);
+  dragon=makeFallbackDragon();dragon.scale.setScalar(1.9);scene.add(dragon);
+ }
+ dragon.position.set(0,altitude,15);dragon.rotation.y=Math.PI;
+}
+function makeBoss(){
+ boss=new THREE.Group();scene.add(boss);boss.position.set(0,altitude+10,-150);
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(6,2),material(0x6338a7,.25,.45,.65));boss.add(core);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(10,.45,12,64),material(0xff7ac9,.25,.4,1.2));boss.add(halo);halo.rotation.x=Math.PI/2;
+ for(let i=0;i<8;i++){const shard=new THREE.Mesh(new THREE.ConeGeometry(1.5,7,6),material(0x9a62d5,.35,.3,.4));const a=i/8*Math.PI*2;shard.position.set(Math.cos(a)*7,Math.sin(a)*4,0);shard.rotation.z=-a;boss.add(shard);}
+}
+function setAction(regex){if(!mixer)return;const name=Object.keys(actions).find(n=>regex.test(n));if(!name||actions[name]===activeAction)return;const next=actions[name];next.reset().fadeIn(.18).play();if(activeAction)activeAction.fadeOut(.18);activeAction=next;}
+function toast(msg){const el=$("toast");el.textContent=msg;el.style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.opacity=0,1500);}
+function begin(){started=true;$("start").classList.add("hidden");$("intro").classList.add("hidden");$("actions").classList.remove("hidden");$("hint").classList.remove("hidden");$("state").textContent="BOND FORGED · EXPLORE THE FRONTIER";toast("YOUR DRAGON ANSWERS THE CALL");}
+function megaEvolve(){if(!started||mega||crystalCount<3){toast(mega?"MEGA FORM ALREADY AWAKENED":"NEED 3 SKY CRYSTALS");return;}mega=true;dragon.scale.multiplyScalar(1.48);dragon.traverse(o=>{if(o.isMesh&&o.material){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m.color){m.emissive=new THREE.Color(0x9d43ff);m.emissiveIntensity=.8;m.metalness=Math.max(m.metalness||0,.35);}});}});setAction(/attack|fast|fly/i);$("mega").textContent="MEGA FORM · ACTIVE";$("mega").disabled=true;xp+=100;$("xp").textContent=xp;toast("MEGA EVOLUTION · STORM CROWN AWAKENED");}
+function fire(){if(!started||paused||fireCooldown>0)return;fireCooldown=.65;const origin=dragon.position.clone().add(v(0,1.5,-5));const p=new THREE.Mesh(new THREE.SphereGeometry(1.2,12,10),new THREE.MeshBasicMaterial({color:mega?0xd58cff:0xffa35d}));p.position.copy(origin);p.userData.life=1.5;p.userData.velocity=v(Math.sin(yaw)*-65,Math.sin(pitch)*30,-Math.cos(yaw)*85);scene.add(p);projectiles.push(p);toast("EMBER BLAST");}
+function damageBoss(){if(!bossActive)return;bossHP=Math.max(0,bossHP-(mega?22:12));$("bossBar").style.width=bossHP+"%";if(bossHP<=0){bossActive=false;$("bossHud").style.display="none";xp+=250;$("xp").textContent=xp;$("questText").textContent="Guardian defeated · Frontier secured";toast("STORM WYRM DEFEATED · DRAGON MASTER");}}
+function dash(){if(!started||paused)return;dashTime=.6;speed=95;toast("SKY DASH");}
+function togglePause(){if(!started)return;paused=!paused;$("pause").textContent=paused?"RESUME":"PAUSE";toast(paused?"FLIGHT PAUSED":"FLIGHT RESUMED");}
+function controls(){
+ addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(e.code==="Space"){e.preventDefault();fire();}if(e.key==="Shift")dash();if(e.key.toLowerCase()==="m")megaEvolve();if(e.key.toLowerCase()==="p")togglePause();});
+ addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+ $("play").onclick=begin;$("mega").onclick=megaEvolve;$("fire").onclick=fire;$("dash").onclick=dash;$("pause").onclick=togglePause;
+ $("up").onpointerdown=()=>touchVertical=1;$("up").onpointerup=$("up").onpointercancel=()=>touchVertical=0;$("down").onpointerdown=()=>touchVertical=-1;$("down").onpointerup=$("down").onpointercancel=()=>touchVertical=0;
+ const pad=$("stick"),nub=$("nub");let active=false;
+ function move(e){const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,d=Math.min(43,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);stick.x=Math.cos(a)*d/43;stick.y=Math.sin(a)*d/43;nub.style.transform="translate("+stick.x*42+"px,"+stick.y*42+"px)";}
+ pad.addEventListener("pointerdown",e=>{active=true;pad.setPointerCapture(e.pointerId);move(e);});pad.addEventListener("pointermove",e=>{if(active)move(e);});function release(){active=false;stick.x=stick.y=0;nub.style.transform="translate(0,0)";}pad.addEventListener("pointerup",release);pad.addEventListener("pointercancel",release);
+ addEventListener("resize",()=>{if(!camera||!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.15:1.5));});
+}
+function update(dt,t){
+ if(mixer)mixer.update(dt);
+ if(!started||paused)return;
+ fireCooldown=Math.max(0,fireCooldown-dt);dashTime=Math.max(0,dashTime-dt);
+ const l=keys.a||keys.arrowleft?1:0,r=keys.d||keys.arrowright?1:0,f=keys.w||keys.arrowup?1:0,b=keys.s||keys.arrowdown?1:0;
+ turn=clamp(l-r+stick.x,-1,1);thrust=clamp(f-b-stick.y*.5,-1,1);vertical=(keys.q?1:0)-(keys.e?1:0)+touchVertical;
+ yaw+=turn*dt*1.25;pitch=clamp(pitch+(-thrust*.42-pitch*.65)*dt,-.7,.7);altitude=clamp(altitude+vertical*34*dt,8,145);
+ const targetSpeed=dashTime>0?150:(mega?90:65);speed=lerp(speed,targetSpeed*(.58+Math.max(0,thrust)*.42),1-Math.exp(-dt*2));
+ const forward=v(-Math.sin(yaw),Math.sin(pitch),-Math.cos(yaw)).normalize();dragon.position.addScaledVector(forward,speed*dt*.42);dragon.position.y=altitude+Math.sin(t*2.2)*.6;dragon.rotation.y=Math.PI+yaw;dragon.rotation.z=-turn*.22;dragon.rotation.x=pitch*.35;
+ const camTarget=dragon.position.clone().add(v(0,2,0));const camPos=dragon.position.clone().add(v(Math.sin(yaw)*13,7+pitch*4,Math.cos(yaw)*19));camera.position.lerp(camPos,1-Math.exp(-dt*3));camera.lookAt(camTarget);
+ crystals.forEach(c=>{c.rotation.y+=dt*.8;c.rotation.z=Math.sin(t*1.5)*.12;if(!c.userData.collected&&c.position.distanceTo(dragon.position)<9){c.userData.collected=true;c.visible=false;crystalCount++;xp+=50;$("xp").textContent=xp;$("questText").textContent="Collect 3 sky crystals · "+crystalCount+" / 3";toast("SKY CRYSTAL "+crystalCount+" / 3");if(crystalCount===3){bossActive=true;$("bossHud").style.display="block";makeBoss();$("questText").textContent="Defeat the Storm Wyrm";$("state").textContent="THE GUARDIAN HAS AWAKENED";toast("A GUARDIAN STIRS IN THE CLOUDS");}}});
+ if(bossActive){boss.position.set(dragon.position.x+Math.sin(t*.7)*13,altitude+8+Math.sin(t*1.7)*3,dragon.position.z-75);boss.rotation.y=Math.sin(t*.6)*.6;boss.rotation.z=Math.sin(t)*.08;}
+ projectiles.forEach((p,i)=>{p.position.addScaledVector(p.userData.velocity,dt);p.userData.life-=dt;if(bossActive&&p.position.distanceTo(boss.position)<12){scene.remove(p);projectiles.splice(i,1);damageBoss();return;}if(p.userData.life<=0){scene.remove(p);projectiles.splice(i,1);}});
+ $("hp").textContent=hp;$("hpbar").style.width=hp+"%";
+}
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt,t);renderer.render(scene,camera);}
+async function boot(){
+ try{
+  makeWorld();camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1300);renderer=new THREE.WebGLRenderer({antialias:innerWidth>700,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.15:1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);clock=new THREE.Clock();await loadDragon();controls();camera.position.set(0,altitude+8,36);makeBoss();boss.visible=false;$("loader").classList.add("hidden");loop();
+ }catch(error){$("loader").innerHTML="<b>THE PORTAL COULD NOT OPEN</b><small>"+String(error.message||error)+"</small>";console.error(error);}
+}
+boot();
+</script>
+</body>
+</html>
