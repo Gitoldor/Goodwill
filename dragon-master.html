@@ -123,7 +123,7 @@ function update(dt,t){
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt,t);renderer.render(scene,camera);}
 async function boot(){
  try{
-  makeWorld();camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1300);renderer=new THREE.WebGLRenderer({antialias:innerWidth>700,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.15:1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);clock=new THREE.Clock();await loadDragon();controls();camera.position.set(0,altitude+8,36);makeBoss();boss.visible=false;$("loader").classList.add("hidden");loop();
+  makeWorld();camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,1300);renderer=new THREE.WebGLRenderer({antialias:innerWidth>700,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.15:1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);clock=new THREE.Clock();await loadDragon();controls();camera.position.set(0,altitude+8,36);$("loader").classList.add("hidden");loop();
  }catch(error){$("loader").innerHTML="<b>THE PORTAL COULD NOT OPEN</b><small>"+String(error.message||error)+"</small>";console.error(error);}
 }
 boot();
