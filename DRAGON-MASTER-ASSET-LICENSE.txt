@@ -1,0 +1,10 @@
+DRAGON MASTER — THIRD-PARTY ASSET NOTICE
+
+Dragon.glb
+Creator: Quaternius
+Source pack: Lowpoly Animated Monsters
+Source: https://quaternius.itch.io/lowpoly-animated-monsters
+License: CC0 1.0 Universal (public domain dedication)
+The model is distributed under CC0. The original asset was sourced from the public CAIRNFALL snapshot at:
+https://github.com/euuuuuuan/cairnfall-public/tree/main/assets/vendor/quaternius_monsters
+The source snapshot records the model as Quaternius art, CC0-1.0, with the geometry unmodified.
